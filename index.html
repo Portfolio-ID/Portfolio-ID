@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Portfolio ID — Verified Agent Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f3f6f4; color: #0f172a; }
+    .brand-dark { background-color: #0b2b1e; }
+    .brand-green { background-color: #145338; }
+    .text-brand-dark { color: #0b2b1e; }
+    .text-brand-green { color: #145338; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- PHOTO COMMENT TAG: Header Brand Icon / Logo Image Slot (replace SVG or set src if using a logo image file) -->
+        <div class="w-9 h-9 rounded-lg brand-dark flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5 text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4L4 17h16L12 4z" />
+            <line x1="6" y1="21" x2="18" y2="21" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="header-owner-name" class="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900">John Doe</span>
+          <span title="Verified Owner" class="inline-flex items-center justify-center text-sky-500">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-emerald-50 text-brand-green border border-emerald-200">
+            Universal Identity Credential
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span id="nav-portfolio-badge" class="hidden md:inline-block px-3 py-1 rounded-full bg-gray-100 text-gray-800 text-xs font-mono font-bold border border-gray-200">
+          ID: PID-40822-NGA
+        </span>
+        <button type="button" onclick="copyPortfolioUrl()" id="copy-btn" class="px-3.5 py-1.5 rounded-lg brand-dark hover:opacity-95 text-xs font-semibold text-white transition">
+          Copy Link
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO URL BAR -->
+  <div class="bg-white/80 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+      <div class="flex items-center gap-2 overflow-x-auto">
+        <span class="font-semibold text-emerald-700 shrink-0">● Public Link:</span>
+        <span id="display-portfolio-url" class="font-mono text-gray-700 truncate">https://id.portfoliohub.app/john-doe</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 font-medium text-gray-600">
+        <a href="#profile-card" class="hover:text-brand-green">Identity</a>
+        <a href="#platforms-section" class="hover:text-brand-green">Verified Platforms</a>
+        <a href="#services-section" class="hover:text-brand-green">Services</a>
+        <a href="#ledger-section" class="hover:text-brand-green">Activity Ledger</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT SIDEBAR: AGENT IDENTITY CARD (4 COLS) -->
+      <aside id="profile-card" class="lg:col-span-4 space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-5">
+
+          <!-- FIRST DIV: PICTURE ON THE LEFT + NAME & BADGE NEXT TO IT -->
+          <div class="flex items-center gap-4">
+            <!-- PHOTO COMMENT TAG: Main Profile Photo Slot (set photoDataUrl or img src in code to add a photo file) -->
+            <div class="relative w-20 h-20 rounded-2xl brand-dark border-2 border-emerald-200 overflow-hidden flex items-center justify-center text-white shadow-md shrink-0">
+              <img id="agent-photo-img" src="" alt="Agent Profile Photo" class="hidden w-full h-full object-cover" />
+              <span id="avatar-initials" class="text-2xl font-extrabold">JD</span>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h1 id="agent-name" class="text-xl font-extrabold text-gray-900">John Doe</h1>
+                <span id="main-name-verified-badge" title="Portfolio ID Verified" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role, Location & Registration Details -->
+          <div class="pt-3 border-t border-gray-100">
+            <p id="agent-role" class="text-sm font-medium text-gray-600">Telecom Wholesale & Digital Fulfillment Merchant</p>
+            <div class="mt-3 space-y-1 text-xs text-gray-500">
+              <p>📍 <span id="agent-location">Lagos, Nigeria</span></p>
+              <p>🗓️ <span id="agent-registered">Portfolio active since Oct 2024</span></p>
+            </div>
+          </div>
+
+          <!-- Portfolio ID Box -->
+          <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Universal Portfolio ID</p>
+              <p id="agent-id-code" class="font-mono font-extrabold text-sm text-gray-900 mt-0.5">PID-40822-NGA</p>
+            </div>
+            <button type="button" onclick="copyPortfolioUrl()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-gray-50 border border-gray-300 text-xs font-bold text-gray-800 transition">
+              Copy Link
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN COLUMN (8 COLS) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- SUMMARY BANNER -->
+        <section class="brand-dark text-white rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs text-gray-300 uppercase tracking-wider font-semibold">Portfolio Credential Overview</p>
+              <h2 id="banner-agent-id" class="text-xl font-extrabold mt-0.5">Portfolio ID: PID-40822-NGA</h2>
+            </div>
+            <span id="banner-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-lime-400/40 text-lime-400 text-xs font-bold">
+              ● PORTFOLIO ID VERIFIED
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+              <p class="text-xs text-gray-300">Total Orders Fulfilled</p>
+              <p id="stat-orders" class="text-xl font-extrabold text-white mt-1">0</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+              <p class="text-xs text-gray-300">Linked Platforms</p>
+              <p id="stat-platforms-count" class="text-xl font-extrabold text-lime-400 mt-1">3 Sites</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+              <p class="text-xs text-gray-300">Supported Networks</p>
+              <p id="stat-networks" class="text-xs font-bold text-white mt-1.5">MTN, Airtel, Glo, 9mobile</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+              <p class="text-xs text-gray-300">Service Rating</p>
+              <div id="stat-rating" class="mt-1 flex items-center gap-2.5">
+                <span class="text-xl font-extrabold text-white">0.0/0.0</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-400/20 text-amber-300 text-sm font-bold border border-amber-400/40">★</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONNECTED WEBSITES / PLATFORM VERIFICATION LIST -->
+        <section id="platforms-section" class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-gray-900">Connected Websites & Verification Status</h3>
+            <p class="text-xs text-gray-500">External platforms linked to this Portfolio ID with verification badge notes</p>
+          </div>
+
+          <!-- PHOTO COMMENT TAG: Each connected platform card below includes a logo image slot (logoPhoto) or custom SVG slot (customLogoSvg) -->
+          <div id="platforms-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- SERVICES & MARGINS -->
+        <section id="services-section" class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-gray-900">Supported Services & Wholesale Margins</h3>
+              <p class="text-xs text-gray-500">Active VTU fulfillment channels across major networks</p>
+            </div>
+            <span class="text-xs font-semibold text-brand-green bg-emerald-50 px-2.5 py-1 rounded-full">4 Networks</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="services-grid">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- VERIFIED ACTIVITY LEDGER -->
+        <section id="ledger-section" class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-gray-900">Verified Activity Ledger</h3>
+            <p class="text-xs text-gray-500">Summarized fulfillment record for this portfolio</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase">
+                  <th class="py-2.5 pr-4">Date & Time</th>
+                  <th class="py-2.5 px-4">Order / Platform</th>
+                  <th class="py-2.5 pl-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody" class="divide-y divide-gray-100 text-sm">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* PHOTO COMMENT TAG: TopUpDesk Connected Site Emblem SVG (matches uploaded image 1000415985.jpg) */
+    const TOPUPDESK_EMBLEM_SVG = `
+      <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="#131815" />
+        <path d="M50 18 L75 63" stroke="#9be824" stroke-width="11" stroke-linecap="round" />
+        <path d="M50 18 L25 63" stroke="#9be824" stroke-width="11" stroke-linecap="round" />
+        <line x1="25" y1="80" x2="75" y2="80" stroke="#9be824" stroke-width="11" stroke-linecap="round" />
+      </svg>
+    `;
+
+    const initialPortfolio = {
+      name: 'Jane Albert',
+      role: 'Telecom Wholesale & Digital Fulfillment Merchant',
+      location: 'Lagos, Nigeria',
+      registered: 'Portfolio active since Oct 2024',
+      portfolioId: 'PID-40822-NGA',
+      slug: 'jane-albert',
+      /* PHOTO COMMENT TAG: Set a profile photo path or base64 string below to display a profile photo file */
+      photoDataUrl: '',
+      mainVerified: true,
+      bannerVerified: true,
+      ordersFulfilled: '994',
+      networks: 'MTN, Airtel, Glo, 9mobile',
+      ratingScore: '5.2/10',
+      platforms: [
+        {
+          id: 'p1',
+          name: 'TopUpDesk',
+          /* PHOTO COMMENT TAG: TopUpDesk Logo Photo Slot — put your image file path in logoPhoto (e.g. 'assets/topupdesk.jpg') or keep customLogoSvg */
+          logoPhoto: '',
+          customLogoSvg: TOPUPDESK_EMBLEM_SVG,
+          fallbackLogo: '▲',
+          verified: true,
+          badgeNote: 'Verified Merchant Badge • Portfolio ID Linked'
+        },
+        {
+          id: 'p2',
+          name: 'DataHub NG',
+          /* PHOTO COMMENT TAG: DataHub NG Logo Photo Slot — put your logo image URL/path here (e.g. 'assets/datahub-logo.png') */
+          logoPhoto: '',
+          fallbackLogo: 'DH',
+          verified: false,
+          badgeNote: 'Unverified Badge • Not Yet Verified'
+        },
+        {
+          id: 'p3',
+          name: 'VTU Market',
+          /* PHOTO COMMENT TAG: VTU Market Logo Photo Slot — put your logo image URL/path here (e.g. 'assets/vtumarket-logo.png') */
+          logoPhoto: '',
+          fallbackLogo: 'VM',
+          verified: true,
+          badgeNote: 'Verified Seller Badge • Active Partner'
+        }
+      ],
+      services: [
+        { name: 'MTN Data', rate: '₦280 / batch margin', badge: 'MTN' },
+        { name: 'Airtel Data', rate: '₦120 / batch margin', badge: 'AIRTEL' },
+        { name: 'Glo Airtime', rate: '₦150 / batch margin', badge: 'GLO' },
+        { name: '9mobile VTU', rate: '₦130 / batch margin', badge: '9MOBILE' }
+      ],
+      ledger: [
+        { date: '2026-12-01 08:15 AM', type: 'MTN Data • TopUpDesk', status: 'COMPLETED' }
+      ]
+    };
+
+    const data = initialPortfolio;
+
+    function getSlug() {
+      return data.slug || data.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'agent';
+    }
+
+    function getUrl() {
+      return `https://id.portfoliohub.app/${getSlug()}`;
+    }
+
+    function copyPortfolioUrl() {
+      navigator.clipboard.writeText(getUrl());
+      const btn = document.getElementById('copy-btn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    function renderPlatformLogo(platform) {
+      /* PHOTO COMMENT TAG: Platform Logo Photo Renderer — renders logoPhoto if set, else customLogoSvg or fallback text */
+      if (platform.logoPhoto) {
+        return `<img src="${platform.logoPhoto}" alt="${platform.name} Logo" class="w-full h-full object-cover" />`;
+      }
+      if (platform.customLogoSvg) {
+        return platform.customLogoSvg;
+      }
+      return `<span>${platform.fallbackLogo || platform.name.slice(0, 2).toUpperCase()}</span>`;
+    }
+
+    function renderPortfolio() {
+      const initials = data.name.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const imgEl = document.getElementById('agent-photo-img');
+      const initEl = document.getElementById('avatar-initials');
+
+      /* PHOTO COMMENT TAG: Main Profile Photo Display Logic */
+      if (data.photoDataUrl) {
+        imgEl.src = data.photoDataUrl;
+        imgEl.classList.remove('hidden');
+        initEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        initEl.classList.remove('hidden');
+        initEl.textContent = initials;
+      }
+
+      document.getElementById('header-owner-name').textContent = data.name;
+      document.getElementById('agent-name').textContent = data.name;
+      document.getElementById('main-name-verified-badge').classList.toggle('hidden', !data.mainVerified);
+      document.getElementById('banner-status-pill').classList.toggle('hidden', !data.bannerVerified);
+      document.getElementById('agent-role').textContent = data.role;
+      document.getElementById('agent-location').textContent = data.location;
+      document.getElementById('agent-registered').textContent = data.registered;
+      document.getElementById('agent-id-code').textContent = data.portfolioId;
+      document.getElementById('banner-agent-id').textContent = `Portfolio ID: ${data.portfolioId}`;
+      document.getElementById('nav-portfolio-badge').textContent = `ID: ${data.portfolioId}`;
+      document.getElementById('display-portfolio-url').textContent = getUrl();
+
+      document.getElementById('stat-orders').textContent = data.ordersFulfilled;
+      document.getElementById('stat-platforms-count').textContent = `${data.platforms.length} Sites`;
+      document.getElementById('stat-networks').textContent = data.networks;
+      document.getElementById('stat-rating').innerHTML = `
+        <span class="text-xl font-extrabold text-white">${data.ratingScore}</span>
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-400/20 text-amber-300 text-sm font-bold border border-amber-400/40">★</span>
+      `;
+
+      document.getElementById('platforms-list').innerHTML = data.platforms.map(p => `
+        <div class="p-4 rounded-xl border ${p.verified ? 'border-emerald-200 bg-emerald-50/30' : 'border-gray-200 bg-gray-50/60'} flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <!-- PHOTO COMMENT TAG: ${p.name} Logo Photo Container -->
+            <div class="w-10 h-10 rounded-xl brand-dark text-lime-400 font-extrabold flex items-center justify-center text-xs shrink-0 shadow-sm overflow-hidden">
+              ${renderPlatformLogo(p)}
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-sm text-gray-900">${p.name}</span>
+                ${
+                  p.verified
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Verified Badge</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">• Unverified Badge</span>`
+                }
+              </div>
+              <p class="text-xs text-gray-600 mt-1">${p.badgeNote}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('services-grid').innerHTML = data.services.map(s => `
+        <div class="p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm text-gray-900">${s.name}</p>
+            <p class="text-xs text-brand-green font-semibold mt-0.5">${s.rate}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg brand-dark text-lime-400 text-[10px] font-extrabold">${s.badge}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ledger-tbody').innerHTML = data.ledger.map(row => `
+        <tr>
+          <td class="py-3 pr-4 text-xs text-gray-600 font-mono">${row.date}</td>
+          <td class="py-3 px-4 font-semibold text-gray-900">${row.type}</td>
+          <td class="py-3 pl-4 text-right">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${row.status}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    renderPortfolio();
+    document.addEventListener('DOMContentLoaded', renderPortfolio);
+  </script>
+</body>
+</html>
